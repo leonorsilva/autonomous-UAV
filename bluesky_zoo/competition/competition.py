@@ -108,6 +108,7 @@ class CompetitionZooEnv(ParallelEnv):
             self.possible_agents = agent_callsigns(n_agents)
         assert n_agents >= 2, "need at least 2 agents (use CompetitionEnv for 1)"
         self.agents = []
+        self._closed = False
 
         self.window_width = 512
         self.window_height = 512
@@ -261,13 +262,13 @@ class CompetitionZooEnv(ParallelEnv):
             self._init_metrics(agent)
             self._update_metrics(agent, dt=0.0)
 
-        observations = {agent: self._get_obs(agent) for agent in self.agents}
-        infos = {agent: self._get_info(agent) for agent in self.agents}
+        #observations = {agent: self._get_obs(agent) for agent in self.agents}
+        #infos = {agent: self._get_info(agent) for agent in self.agents}
 
-        if self.render_mode == "human":
-            self._render_frame()
+        #if self.render_mode == "human":
+        #    self._render_frame()
 
-        return observations, infos
+        #return observations, infos
 
     # ------------------------------------------------------------------- step
     def step(self, actions):
@@ -490,4 +491,7 @@ class CompetitionZooEnv(ParallelEnv):
                           color_safe=BLACK)
 
     def close(self):
+        if self._closed:
+            return
         bs.stack.stack("quit")
+        self._closed = True

@@ -1,1 +1,2 @@
 from bluesky_zoo.competition.competition import CompetitionZooEnv, parallel_env
+from bluesky_zoo.competition.competition_v2 import CompetitionZooEnv_v2

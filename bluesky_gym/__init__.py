@@ -51,4 +51,9 @@ def register_envs():
         id="CompetitionEnv-v0",
         entry_point="bluesky_gym.envs.competition_env:CompetitionEnv",
     )
+
+    register(
+            id="CompetitionEnv-v2",
+            entry_point="bluesky_gym.envs.competition_env2:CompetitionEnv2",
+        )
     

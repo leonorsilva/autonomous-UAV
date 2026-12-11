@@ -232,13 +232,13 @@ class CompetitionEnv(gym.Env):
         self._init_metrics(self.agent)
         self._update_metrics(self.agent, dt=0.0)
 
-        observation = self._get_obs(self.agent)
-        info = self._get_info(self.agent)
+        #observation = self._get_obs(self.agent)
+        #info = self._get_info(self.agent)
 
-        if self.render_mode == "human":
-            self._render_frame()
+        #if self.render_mode == "human":
+        #    self._render_frame()
 
-        return observation, info
+        #return observation, info
 
     # ------------------------------------------------------------------- step
     def step(self, action):
@@ -425,6 +425,9 @@ class CompetitionEnv(gym.Env):
 
         # goal
         gx, gy = self.projection.project(self.goal_lat, self.goal_lon)
+        for p in self.agent_global_path:
+            px, py = self.projection.project(p[0], p[1])
+            draw_waypoint(canvas, px, py, margin_km=self.distance_margin, projection=self.projection)
         draw_waypoint(canvas, gx, gy, margin_km=self.distance_margin, projection=self.projection)
 
         # agent (drawn last, on top)
